@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+   body{
+     background-image: url("contactphoto.png"); 
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+  background-attachment: fixed;
+   }
+   
+   header {
+     background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* مهم باش ميبانش الشفافية */
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ظل بسيط باش يبان مزيان */
+      
+     
+     }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #f495e6;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      width: 500px;
+      height: auto;
+
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+    /* ---------- CONTACT ---------- */
+    .contact {
+    
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    .contact button {
+      background: #ffd700;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    
+</style>
+</head>
+<body>
+     <header>
+    <div class="logo">skinelle</div>
+  <nav>
+      <ul class="taskbar">
+    <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+    <li><a href="produits.html"><i class="fas fa-box-open"></i> produits</a></li>
+    <li><a href="panier.html"><i class="fas fa-shopping-cart"></i> Panier</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+</ul>
+    </nav>
+  </header>
+  <section id="contact" class="contact">
+    <h2>Contactez-Nous</h2>
+    <form>
+      <label for="nom">Nom :</label>
+      <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required>
+
+      <label for="email">Email :</label>
+      <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+
+      <label for="message">Message :</label>
+      <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+</body>

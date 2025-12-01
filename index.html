@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+   
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #333;
+      background-color: #fff;
+  
+    }
+
+    
+    header {
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* مهم باش ميبانش الشفافية */
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ظل بسيط باش يبان مزيان */
+      
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #f495e6;
+    }
+  
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      width: 500px;
+      height: auto;
+
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+   
+    .hero {
+      
+      color: white;;
+      color: white;
+      color: white;
+      text-align: center;
+      padding: 0px;
+      width: 10px;
+      height:800px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #ffd700;
+      color: black;
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+   
+    .services {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .services h2 {
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+    .service {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 40px auto;
+      max-width: 900px;
+      background: #f9f9f9;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      gap: 30px;
+    }
+
+    .service img {
+      width: 220px;
+      border-radius: 10px;
+    }
+
+    .service-text {
+      text-align: left;
+    }
+
+    .service.reverse {
+      flex-direction: row-reverse;
+    }
+
+   
+    .apropos {
+      text-align: center;
+      padding: 50px 20px;
+      background: #fafafa;
+    }
+
+    
+    .contact {
+      background: #222;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    .contact button {
+      background: #ffd700;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+   
+    footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+  
+    @media (max-width: 768px) {
+      .service {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .service.reverse {
+        flex-direction: column;
+      }
+
+      .service img {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+     
+   
+        .categories {
+            padding: 60px 40px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .categories h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #000000;
+        }
+
+    
+        .cat-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .cat-box {
+            background: #fff;
+            width: 230px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+            flex-shrink: 0;
+            border: 2px solid transparent; 
+        }
+
+    
+        .cat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 0, 200, 0.7);
+            border-color: #ff00d9;
+        }
+
+        .cat-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cat-box h3 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .cat-box p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #caa86a;
+        }
+
+
+
+         .categories1 {
+            padding: 60px 40px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .categories1 h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #000000;
+        }
+
+    
+        .cat-container1 {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .cat-box1 {
+            background: #fff;
+            width: 230px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+            flex-shrink: 0;
+            border: 2px solid transparent; 
+        }
+
+    
+        .cat-box1:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(247, 0, 255, 0.7);
+            border-color: #ff00fb;
+        }
+
+        .cat-box1 img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cat-box1 h3 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .cat-box1 p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #caa86a;
+        }
+
+  
+         .categories3 {
+            padding: 60px 40px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .categories3 h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #000000;
+        }
+
+    
+        .cat-container3 {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .cat-box3 {
+            background: #fff;
+            width: 230px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+            flex-shrink: 0;
+            border: 2px solid transparent; 
+        }
+
+    
+        .cat-box3:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 187, 255, 0.7);
+            border-color: #00aeff;
+        }
+
+        .cat-box3 img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cat-box3 h3 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .cat-box3 p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #caa86a;
+        }
+        .btn-panier {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #ff00d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-panier:hover {
+  background: #c400a8;
+}
+
+  
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <header>
+    <div class="logo">skinelle</div>
+  <nav>
+      <ul class="taskbar">
+    <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+    <li><a href="produits.html"><i class="fas fa-box-open"></i> produits</a></li>
+    <li><a href="panier.html"><i class="fas fa-shopping-cart"></i> Panier</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+</ul>
+    </nav>
+  </header>
+
+  <!-- SECTION ACCUEIL -->
+  <section id="accueil" class="hero">
+    <div class="hero-content">
+      <image src ="projet.png"></image>
+
+    </div>
+  </section>
+
+  <!-- SECTION SERVICES -->
+    <section id="services" class="services">
+    <h2>Nos produits </h2>
+   <section class="categories">
+        <h2>Top 5  huiles parfumées ( femme )</h2>
+        <p>Notre marque propose une gamme raffinée de huiles parfumées et de parfums solides, conçus pour offrir une expérience olfactive unique et naturelle. Inspirés par l’art du parfum et le bien-être sensoriel, nos produits sont fabriqués avec soin à partir d’ingrédients de qualité, alliant élégance, praticité et respect de la peau. Que ce soit pour créer une ambiance apaisante ou pour emporter votre fragrance préférée partout avec vous, nos créations vous invitent à redécouvrir le parfum sous une forme pure et authentique.</p>
+
+        <div class="cat-container">
+
+            <div class="cat-box">
+                <img src="cocovanille.png.png" alt=" coco vanille">
+                <h3> coco vanille </h3>
+                <p>140 DH</p>
+            </div>
+
+            <div class="cat-box">
+                <img src="muskintime.png.png" alt=" musc intime ">
+                <h3> musc intime </h3>
+                <p>140 DH</p>
+            </div>
+
+            <div class="cat-box">
+                <img src="jasmine.png.png" alt=" jasmine">
+                <h3>spirit jasmine </h3>
+                <p>140 DH</p>
+            </div>
+
+            <div class="cat-box">
+                <img src="berberry.png.png" alt=" berberry ">
+                <h3> berberry her </h3>
+                <p>140 DH</p>
+            </div>
+
+            <div class="cat-box">
+                <img src="myway.png.png" alt=" my way">
+                <h3> my way </h3>
+                <p>140 DH</p>
+            </div>
+
+        </div>
+    </section>
+
+
+     <section class="categories2">
+        <h2>Parfums Solides — L’Art du Parfum Intemporel</h2>
+        <p>Découvrez le charme discret et longue durée de nos parfums solides, soigneusement élaborés pour libérer leurs arômes au contact de votre peau. Un geste raffiné, un parfum inoubliable.</p>
+
+        <div class="cat-container1">
+
+            <div class="cat-box1">
+                <img src="luxgirl.png" alt=" luxury girl">
+                <h3> luxury girl </h3>
+                <p>110 DH</p>
+            </div>
+
+            <div class="cat-box1">
+                <img src="sweet love.png" alt=" sweet">
+                <h3> sweet love  </h3>
+                <p>105 DH</p>
+            </div>
+
+            <div class="cat-box1">
+                <img src="cocomusk.png" alt=" coco">
+                <h3> coco musk</h3>
+                <p>105 DH</p>
+            </div>
+
+            <div class="cat-box1">
+                <img src="fruitrougr.png" alt=" rouge ">
+                <h3> fruits rouge </h3>
+                <p>105 DH</p>
+            </div>
+
+            <div class="cat-box1">
+                <img src="tropical.png" alt="trop">
+                <h3> tropical  </h3>
+                <p>105 DH</p>
+            </div>
+
+        </div>
+    </section>
+
+
+  
+    <section class="categories3">
+        <h2>Top 5  huiles parfumées ( homme )</h2>
+
+        <div class="cat-container3">
+
+            <div class="cat-box3">
+                <img src="pure.png" alt=" pure XS">
+                <h3> Pure XS </h3>
+                <p>155 DH</p>
+            </div>
+
+            <div class="cat-box3">
+                <img src="stronger (1).png" alt=" stronger with you ">
+                <h3> stronger with you  </h3>
+                <p>160 DH</p>
+            </div>
+
+            <div class="cat-box3">
+                <img src="stronger (3).png" alt=" bleu de chanel">
+                <h3> bleu de chanel </h3>
+                <p>140 DH</p>
+            </div>
+
+            <div class="cat-box3">
+                <img src="stronger (6).png" alt=" acqua di gio ">
+                <h3> acqua di gio </h3>
+                <p>150 DH</p>
+            </div>
+
+            <div class="cat-box3">
+                <img src="stronger (7).png" alt=" mdéclaration">
+                <h3> déclaration  </h3>
+                <p>140 DH</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class ="anass">
+      <h1> nos packs personnalisées </h1>
+      <img src ="nospacks.png" width = auto >
+    </section>
+    <section class ="anass ">
+ <table>
+        <tr>
+            <td rowspan = "2" bgcolor ="#EEEEEE" >
+                <img src ="https://mysweetyskin.ma/cdn/shop/files/Pack_best_seller.jpg?v=1753774370&width=535" width = "350px" </td>
+               <td><b>Vanilla 28 (Huile parfumée de niche)
+Her burberry (زيت عطري)
+Mon trésor (زيت عطري)
+Sweet love (مخمرية)
+J'adore (مخمرية)
+Taj sunset escada (مخمرية)
+     </b>   
+</td>
+     </tr>
+    </table>
+    </section>
+     <section class ="anass">
+        <table>
+            <tr>
+                <td colspan ="2" align = " left">
+ <b>🌸 My Sweety Skin صمّمي Box الخاص بك مع
+اختاري 3 زيوت عطرية و 3 مخمريات من المفضّلات لديك، لتكوّني Box فريداً يعكس ذوقك ويمنحك تجربة عناية راقية
+
+🛍️ خطوات سهلة
+
+اختاري 3 زيوت عطرية  -
+
+أضيفي 3 مخمريات لإكمال التشكيلة -
+
+استمتعي بعلبة أنيقة مصممة خصيصاً لك -
+
+💝 مثالية كهدية أو كلمسة دلال خاصة بك
+
+
+Pack Personnalisé
+
+Prix normal
+900.00Dhs
+Prix de vente
+585.00Dhs
+ </b>
+                </td>
+                <td rowspan ="2">
+                    <img src="https://mysweetyskin.ma/cdn/shop/files/custombox.jpg?v=1763575898&width=535" width ="350px"
+                </td>
+            </tr>
+        </table>
+    </section>
+
+
+    <section class ="anass">
+         <table>
+        <tr>
+            <td rowspan = "2" bgcolor ="#EEEEEE" >
+                <img src ="https://mysweetyskin.ma/cdn/shop/files/packduo.jpg?v=1763737623&width=535" width = "350px" </td>
+               <td><b>🌸 My Sweety Skin صمّمي Box الخاص بك مع
+اختاري 3 زيوت عطرية و 3 مخمريات من المفضّلات لديك، لتكوّني Box فريداً يعكس ذوقك ويمنحك تجربة عناية راقية
+
+🛍️ خطوات سهلة
+
+اختاري 2 زيوت عطرية  -
+
+أضيفي 2 مخمريات لإكمال التشكيلة -
+
+استمتعي بعلبة أنيقة مصممة خصيصاً لك -
+
+💝 مثالية كهدية أو كلمسة دلال خاصة بك
+
+
+Pack Personnalisé
+
+Prix normal
+585.00Dhs
+Prix de vente
+390.00Dhs</b>
+        </td>
+     </tr>
+    </table>
+    </section>
+    
+
+    <footer style="
+    background: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 4px solid #f76cc6;
+    font-family: Poppins, sans-serif;
+">
+
+    <h2 style="color:#ff70db; margin-bottom: 15px;">Contactez-nous</h2>
+
+    <!-- Icons container -->
+    <div style="display: flex; justify-content: center; gap: 25px; margin-bottom: 15px;">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/lskinelle?igsh=MTdwcjluejN5end1ZA%3D%3D&utm_source=qr" target="_blank" style="text-decoration: none;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png"
+                 width="40" style="vertical-align: middle;">
+            <span style="color:#333; font-size: 16px; margin-left: 5px;">@skinelle</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/212690900514" target="_blank" style="text-decoration: none;">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+                 width="40" style="vertical-align: middle;">
+            <span style="color:#333; font-size: 16px; margin-left: 5px;">0690900514</span>
+        </a>
+
+    </div>
+
+    <p style="margin-top: 15px; color:#999;">© 2025 Skinelle - Tous droits réservés</p>
+</footer>
+
+
+
+
+
+
+
+
+
+

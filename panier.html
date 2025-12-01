@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panier</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+ background-image: url("pannierphoto.png"); /* bdel image b smiya dyalha */
+  background-size: cover;       /* bach t3ammar page kamla */
+  background-position: center;  /* tcentriha */
+  background-repeat: no-repeat; /* mayssawlach */
+  background-attachment: fixed; /* bach tbqa tabta mlli tscrolli */
+    margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #333;
+     
+       
+    }
+     header {
+     background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* مهم باش ميبانش الشفافية */
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ظل بسيط باش يبان مزيان */
+      
+      
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #f495e6;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      width: 500px;
+      height: auto;
+
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+.panier-item {
+  display: flex ;
+align-items: center;
+ background: white;
+  padding: 15px;
+   border-radius: 10px;
+    margin-bottom: 15px;
+     box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+.panier-item img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  margin-right: 20px;
+}
+
+.total {
+  margin-top: 30px;
+  padding: 15px;
+  background: #f495e6;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+     <header>
+    <div class="logo">skinelle</div>
+  <nav>
+      <ul class="taskbar">
+    <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+    <li><a href="produits.html"><i class="fas fa-box-open"></i> produit</a></li>
+    <li><a href="panier.html"><i class="fas fa-shopping-cart"></i> Panier</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+</ul>
+    </nav>
+  </header>
+  <h1>Votre Panier</h1>
+<div id="panier"></div>
+<div id="total" class="total"></div>
+
+<script>
+function loadCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let panierDiv = document.getElementById("panier");
+  let total = 0;
+
+  panierDiv.innerHTML = "";
+
+  cart.forEach((item, index) => {
+      total += item.price;
+      panierDiv.innerHTML += `
+        <div class='panier-item'>
+          <img src="${item.image}">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.price} DH</p>
+            <button onclick="removeItem(${index})">Supprimer</button>
+          </div>
+        </div>
+      `;
+  });
+
+  document.getElementById("total").innerHTML =
+      `Total : <b>${total} DH</b>`;
+}
+
+function removeItem(index) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+
+
+
